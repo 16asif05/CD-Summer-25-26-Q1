@@ -1,0 +1,89 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+void lexicalAnalyzer(const string &line)
+{
+    string keyList[] = {"int", "float", "char", "void", "cout", "cin"};
+    char operatorList[] = {'+', '-', '*', '/', '=', '<', '>'};
+    char punctuationList[] = {';', ',', '(', ')', '{', '}'};
+
+    string *keyPtr = keyList;
+    char *opPtr = operatorList;
+    char *puncPtr = punctuationList;
+
+    string currentWord = "";
+
+    int length = line.length();
+
+    for (int i = 0; i <= length; i++)
+    {
+        char currentChar = (i == length) ? ' ' : line[i];
+
+        bool isCharacter =
+            (currentChar >= 'A' && currentChar <= 'Z') ||
+            (currentChar >= 'a' && currentChar <= 'z') ||
+            (currentChar >= '0' && currentChar <= '9') ||
+            currentChar == '.';
+
+        if (isCharacter)
+        {
+            currentWord += currentChar;
+        }
+        else
+        {
+            if (!currentWord.empty())
+            {
+                bool foundKeyword = false;
+
+                for (int j = 0; j < 6; j++)
+                {
+                    if (*(keyPtr + j) == currentWord)
+                    {
+                        cout << "Keyword      : " << currentWord << endl;
+                        foundKeyword = true;
+                        break;
+                    }
+                }
+
+                if (!foundKeyword)
+                {
+                    if (currentWord[0] >= '0' && currentWord[0] <= '9')
+                        cout << "Number       : " << currentWord << endl;
+                    else
+                        cout << "Identifier   : " << currentWord << endl;
+                }
+
+                currentWord.clear();
+            }
+
+            for (int j = 0; j < 7; j++)
+            {
+                if (*(opPtr + j) == currentChar)
+                {
+                    cout << "Operator     : " << currentChar << endl;
+                    break;
+                }
+            }
+
+            for (int j = 0; j < 6; j++)
+            {
+                if (*(puncPtr + j) == currentChar)
+                {
+                    cout << "Punctuation  : " << currentChar << endl;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+int main()
+{
+    string code = "cout << 20 + a * 60.5;";
+
+    lexicalAnalyzer(code);
+
+    return 0;
+}
